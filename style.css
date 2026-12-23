@@ -337,7 +337,9 @@ h3 {
 }
 
 .accent {
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 200% auto;
+    animation: shine 7s linear infinite;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -883,5 +885,256 @@ h3 {
     .js .reveal {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* ==========================================================================
+   v2 — interactive background, depth, richer cards, extra responsiveness
+   ========================================================================== */
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Interactive canvas background (drawn by script.js) */
+.bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Cards: frosted glass + cursor spotlight */
+.card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(21, 25, 34, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(125, 211, 252, 0.14), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.stats li {
+    background: rgba(21, 25, 34, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s var(--ease), border-color 0.3s;
+}
+
+.stats li:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+}
+
+/* Section kicker line + heading polish */
+.section-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    margin-right: 0.75rem;
+    vertical-align: middle;
+    background: currentColor;
+    opacity: 0.7;
+}
+
+/* Hero photo gently floats */
+.photo-frame {
+    animation: float 7s ease-in-out infinite;
+    box-shadow: 0 30px 60px -30px rgba(125, 211, 252, 0.35);
+}
+
+/* Education: featured Master's card + monogram badge */
+.edu-featured {
+    grid-column: 1 / -1;
+    border-color: rgba(125, 211, 252, 0.28);
+    background:
+        radial-gradient(520px 200px at 0% 0%, rgba(125, 211, 252, 0.12), transparent 70%),
+        rgba(21, 25, 34, 0.72);
+}
+
+.edu-mark {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #07111a;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.edu-mark span {
+    margin-top: 0.25rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.edu-featured h3 {
+    font-size: 1.35rem;
+}
+
+/* Buttons: soft sheen on hover */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.6s var(--ease);
+}
+
+.btn-primary:hover::after {
+    transform: translateX(120%);
+}
+
+/* ---------- Extra responsive rules ---------- */
+
+@media (max-width: 1100px) {
+    .container,
+    .nav {
+        width: min(1120px, 100% - 2.5rem);
+    }
+
+    .hero-grid {
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero {
+        min-height: auto;
+        padding-top: calc(var(--nav-h) + 1.5rem);
+    }
+
+    /* three cards in two columns: let the last one span the row */
+    .project:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .project:last-child:nth-child(odd) .project-media {
+        aspect-ratio: auto;
+        height: 100%;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+    }
+}
+
+@media (max-width: 720px) {
+    .project:last-child:nth-child(odd) {
+        display: flex;
+    }
+
+    .project:last-child:nth-child(odd) .project-media {
+        aspect-ratio: 16 / 10;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .edu-featured {
+        grid-column: auto;
+    }
+
+    .section-head {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container,
+    .nav {
+        width: calc(100% - 2rem);
+    }
+
+    .hero h1 {
+        font-size: clamp(2.4rem, 13vw, 3rem);
+    }
+
+    .lead {
+        font-size: 1.02rem;
+    }
+
+    .hero-actions .btn,
+    .contact-links .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .photo-frame {
+        max-width: 220px;
+    }
+
+    .contact-card {
+        border-radius: 22px;
+    }
+
+    .site-footer .container {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* Touch screens: no sticky hover states */
+@media (hover: none) {
+    .project:hover,
+    .timeline .card:hover,
+    .stats li:hover,
+    .btn:hover,
+    .social a:hover {
+        transform: none;
+    }
+
+    .project:hover .project-media img {
+        transform: none;
+    }
+
+    .card::before {
+        display: none;
     }
 }
