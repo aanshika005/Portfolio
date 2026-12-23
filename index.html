@@ -4,185 +4,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anshika | Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <title>Anshika | Software Engineer &amp; Data Analyst</title>
+    <meta name="description" content="Portfolio of Anshika, a software engineer and data analyst building AI, data and full-stack projects.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b0d12">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script defer src="script.js"></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
     <!-- Navigation -->
-    <nav>
-        <div class="logo">
-            <h1 class="logo-text">Software Engineer</h1>
-            <h1 class="logo-text">Data Analyst</h1>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#about"> About</a></li>
-            <li><a href="#work"> Work</a></li>
-            <li><a href="#achievements"> Achievements</a></li>
-            <li><a href="#contact"> Contact</a></li>
-        </ul>
-    </nav>     
+    <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+            <a href="#top" class="brand">
+                <span class="brand-mark">A</span>
+                <span class="brand-name">Anshika</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-   <!-- Hero Section -->
-<section id="hero">
-    <div class="hero-content">
-        <h1>Hi, I'm <span>Anshika</span></h1>
-        <p>Passionate about creating exceptional digital experiences that blend creativity and technology.</p>
-        <a href="#about" class="cta-button">Explore My Work</a>
-    </div>
-    <!-- Adding a graphic (e.g., an illustration) beside the text -->
-    <div class="hero-graphic">
-        <img src="Images\me.jpeg" alt="Creative Graphic" class="hero-img" />
-    </div>
-</section>
-
-
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="section-container">
-            <h2 class="section-title">About Me</h2>
-            <p>Hey there! I’m a problem-solver, AI enthusiast, and full-stack developer who loves turning ideas into reality with code. Whether it's building AI models to predict genetic mutations, developing scalable databases, or automating quiz generation from podcasts, I’m all about creating efficient, and impactful solutions.
-
-                I thrive on challenges like debugging a stubborn bug, optimizing a machine learning model, or designing a seamless user experience gets me weirdly excited. I’ve presented my work at the ACM Mid-Southeast Conference, was selected for Google’s Women Engineers program, and even helped mentor aspiring developers as a Teaching Assistant.
-                
-                When I’m not coding, you’ll probably find me exploring new tech, geeking out over database optimizations, or sipping coffee while brainstorming my next big project. I love working with teams that push boundaries, and I’m always on the lookout for opportunities to build something game-changing.
-                
-                Let’s connect and create something awesome together!</p>
-        </div>
-    </section>
-
-    <!-- Work Section (Interactive Grid) -->
-    <section id="work" class="section">
-        <div class="section-container">
-            <h2 class="section-title">My Work</h2>
-            <div class="work-grid">
-                <!-- Work Card 1 -->
-                <div class="work-card">
-                    <img src="Images/Quiz.png" alt="Project 1">
-                    <div class="work-overlay">
-                        <h3>Project 1</h3>
-                        <p>AI-Powered Quiz Generation System</p>
-                        <a href="#" class="view-project">View Project</a>
+    <main id="main">
+        <!-- Hero -->
+        <section id="top" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <p class="eyebrow"><span class="dot"></span> Open to opportunities</p>
+                    <h1>Hi, I'm <span class="accent">Anshika</span>.</h1>
+                    <p class="role">Software Engineer <span class="sep">/</span> Data Analyst</p>
+                    <p class="lead">I build AI models, scalable databases and clean web experiences, blending creativity and technology to turn ideas into things that work.</p>
+                    <div class="hero-actions">
+                        <a href="#work" class="btn btn-primary">Explore my work <i class="fas fa-arrow-down"></i></a>
+                        <a href="#contact" class="btn btn-ghost">Get in touch</a>
                     </div>
+                    <ul class="social">
+                        <li><a href="https://github.com/aanshika005" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/anshikachoudhary005/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                        <li><a href="mailto:anshikachoudry005@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+                    </ul>
                 </div>
-                <!-- Work Card 2 -->
-                <div class="work-card">
-                    <img src="Images/gene.png" alt="Project 2">
-                    <div class="work-overlay">
-                        <h3>Project 2</h3>
-                        <p>Variant Effect Predictor: AI for Genomic Research</p>
-                        <a href="#" class="view-project">View Project</a>
-                    </div>
-                </div>
-                <!-- Work Card 3 -->
-                <div class="work-card">
-                    <img src="Images/earth.png" alt="Project 3">
-                    <div class="work-overlay">
-                        <h3>Project 3</h3>
-                        <p>Air Quality Analysis with OpenAQ</p>
-                        <a href="#" class="view-project">View Project</a>
+                <div class="hero-photo reveal">
+                    <div class="photo-frame">
+                        <img src="Images/me.jpeg" alt="Portrait of Anshika" width="768" height="1024">
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="education">
-        <h2>Education</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-icon">
-                    <img src="Images/una.png" alt="Icon 1" />
-                </div>
-                <div class="timeline-content">
-                    <a href="https://www.una.edu"><h3>University of North Alabama</h3></a>
-                    <p>Bachelor's Degree in Computer Science</p>
-                    <span class="year">CGPA: 3.96/4</span>
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-kicker">01 / About</p>
+                    <h2>A problem-solver who loves turning ideas into code</h2>
+                </header>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p>Hey there! I'm a problem-solver, AI enthusiast and full-stack developer. Whether it's building AI models to predict genetic mutations, developing scalable databases, or automating quiz generation from podcasts, I'm all about creating efficient and impactful solutions.</p>
+                        <p>Debugging a stubborn bug, optimizing a machine learning model, or designing a seamless user experience gets me weirdly excited. I've presented my work at the ACM Mid-Southeast Conference, was selected for Google's Women Engineers program, and helped mentor aspiring developers as a Teaching Assistant.</p>
+                        <p>When I'm not coding, you'll probably find me exploring new tech, geeking out over database optimizations, or sipping coffee while brainstorming my next big project. I love working with teams that push boundaries, and I'm always on the lookout for opportunities to build something game-changing.</p>
+                        <p class="about-closer">Let's connect and create something awesome together!</p>
+                    </div>
+                    <ul class="stats reveal">
+                        <li><strong>3.96</strong><span>CGPA, B.S. Computer Science</span></li>
+                        <li><strong>ACM</strong><span>Mid-Southeast Conference presenter</span></li>
+                        <li><strong>Top 100</strong><span>Google Women Engineers, 500 selected</span></li>
+                    </ul>
                 </div>
             </div>
+        </section>
 
-            <div class="timeline-item">
-                <div class="timeline-icon">
-                    <img src="Images/dsps.png" alt="Icon 2" />
-                </div>
-                <div class="timeline-content">
-                    <h3>Dyal Singh Public School</h3>
-                    <p>High School</p>
-                    <span class="year">97%</span>
-                </div>
-            </div>
-        </div>
-    </section>    
-
-    <!-- Achievements Section -->
-    <section id="achievements" class="section">
-        <div class="section-container">
-            <h2 class="section-title">Achievements</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="year">2025</div>
-                    <div class="description">
-                        <h3>CodePath Intermediate Interview Prep Scholar</h3>
-                        <p>One of the few chosen candidates for a competitive coding bootcamp focused on DSA and system design.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="year">2024</div>
-                    <div class="description">
-                        <h3>ACM Mid-Southeast Conference Presenter </h3>
-                        <p>Presented research on genomic AI models at a prestigious computing conference.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="year">2023</div>
-                    <div class="description">
-                        <h3>Dean’s List Honoree</h3>
-                        <p>Recognized on the Dean’s List every semester for outstanding academic excellence and consistently maintaining a top GPA.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="year">2021</div>
-                    <div class="description">
-                        <h3>Google’s Women Engineers Program</h3>
-                        <p>Selected as one of 500 women across India for Google’s prestigious Women Engineers Program. 
-                        Ranked in the top 100 and received recognition for outstanding performance in technical skills and problem-solving</p>
-                    </div>
+        <!-- Work -->
+        <section id="work" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-kicker">02 / Work</p>
+                    <h2>Selected projects</h2>
+                </header>
+                <div class="work-grid">
+                    <article class="card project reveal">
+                        <div class="project-media"><img src="Images/Quiz.png" alt="AI-powered quiz generation system" loading="lazy" width="888" height="720"></div>
+                        <div class="project-body">
+                            <p class="tag">AI / NLP</p>
+                            <h3>AI-Powered Quiz Generation System</h3>
+                            <p>Automatically generates quizzes from podcast content.</p>
+                            <!-- TODO: add project link, e.g. <a class="project-link" href="..."> -->
+                            <span class="project-link is-soon">Case study coming soon</span>
+                        </div>
+                    </article>
+                    <article class="card project reveal">
+                        <div class="project-media"><img src="Images/gene.png" alt="Variant effect predictor for genomic research" loading="lazy" width="976" height="648"></div>
+                        <div class="project-body">
+                            <p class="tag">Machine Learning / Genomics</p>
+                            <h3>Variant Effect Predictor</h3>
+                            <p>AI for genomic research, predicting the effect of genetic mutations.</p>
+                            <span class="project-link is-soon">Case study coming soon</span>
+                        </div>
+                    </article>
+                    <article class="card project reveal">
+                        <div class="project-media"><img src="Images/earth.png" alt="Air quality analysis with OpenAQ" loading="lazy" width="872" height="808"></div>
+                        <div class="project-body">
+                            <p class="tag">Data Analysis</p>
+                            <h3>Air Quality Analysis with OpenAQ</h3>
+                            <p>Exploring global air quality trends using open data.</p>
+                            <span class="project-link is-soon">Case study coming soon</span>
+                        </div>
+                    </article>
                 </div>
             </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-kicker">03 / Education</p>
+                    <h2>Where I studied</h2>
+                </header>
+                <div class="edu-grid">
+                    <article class="card edu reveal">
+                        <img src="Images/una.png" alt="University of North Alabama logo" loading="lazy" width="320" height="300">
+                        <div>
+                            <h3><a href="https://www.una.edu" target="_blank" rel="noopener">University of North Alabama</a></h3>
+                            <p>Bachelor's Degree in Computer Science</p>
+                            <span class="pill">CGPA 3.96 / 4</span>
+                        </div>
+                    </article>
+                    <article class="card edu reveal">
+                        <img src="Images/dsps.png" alt="Dyal Singh Public School logo" loading="lazy" width="438" height="290">
+                        <div>
+                            <h3>Dyal Singh Public School</h3>
+                            <p>High School</p>
+                            <span class="pill">97%</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-kicker">04 / Achievements</p>
+                    <h2>Milestones along the way</h2>
+                </header>
+                <ol class="timeline">
+                    <li class="timeline-item reveal">
+                        <span class="year">2025</span>
+                        <div class="card">
+                            <h3>CodePath Intermediate Interview Prep Scholar</h3>
+                            <p>One of the few chosen candidates for a competitive coding bootcamp focused on DSA and system design.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <span class="year">2024</span>
+                        <div class="card">
+                            <h3>ACM Mid-Southeast Conference Presenter</h3>
+                            <p>Presented research on genomic AI models at a prestigious computing conference.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <span class="year">2023</span>
+                        <div class="card">
+                            <h3>Dean's List Honoree</h3>
+                            <p>Recognized on the Dean's List every semester for outstanding academic excellence and consistently maintaining a top GPA.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <span class="year">2021</span>
+                        <div class="card">
+                            <h3>Google's Women Engineers Program</h3>
+                            <p>Selected as one of 500 women across India for Google's Women Engineers Program. Ranked in the top 100 and recognized for outstanding performance in technical skills and problem-solving.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <p class="section-kicker">05 / Contact</p>
+                    <h2>Let's build something together</h2>
+                    <p>Feel free to reach out through my social profiles or by email.</p>
+                    <div class="contact-links">
+                        <a class="btn btn-primary" href="mailto:anshikachoudry005@gmail.com"><i class="fas fa-envelope"></i> Email me</a>
+                        <a class="btn btn-ghost" href="https://www.linkedin.com/in/anshikachoudhary005/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a class="btn btn-ghost" href="https://github.com/aanshika005" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year">2025</span> Anshika. All rights reserved.</p>
+            <a href="#top">Back to top <i class="fas fa-arrow-up"></i></a>
         </div>
-    </section>
-
- <!-- Contact Section -->
-<section id="contact">
-    <h2>Contact</h2>
-    <p>Feel free to reach out to me through my social profiles or email below:</p>
-    <div class="contact-links">
-        <a href="https://www.linkedin.com/in/anshikachoudhary005/" target="_blank" class="contact-link">
-            <i class="fab fa-linkedin contact-icon"></i>
-            LinkedIn
-        </a>
-        <a href="https://github.com/aanshika005" target="_blank" class="contact-link">
-            <i class="fab fa-github contact-icon"></i>
-            GitHub
-        </a>
-        <a href="mailto:anshikachoudry005@gmail.com" class="contact-link">
-            <i class="fas fa-envelope contact-icon"></i>
-            Email
-        </a>
-    </div>
-</section>
-
-
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Anshika. All rights reserved.</p>
     </footer>
 </body>
 
