@@ -397,7 +397,7 @@ h3 {
 
 .photo-frame {
     position: relative;
-    max-width: 320px;
+    max-width: 360px;
     margin-inline: auto;
     padding: 8px;
     border-radius: 28px;
@@ -415,10 +415,13 @@ h3 {
 
 .photo-frame img {
     width: 100%;
-    aspect-ratio: 19 / 20;
-    object-fit: contain;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top center;
     border-radius: 21px;
-    background: #f6f8f9;
+    background:
+        radial-gradient(120% 80% at 50% 0%, rgba(125, 211, 252, 0.45), transparent 70%),
+        linear-gradient(160deg, #1d2a44, #2b2150);
 }
 
 /* ---------- Sections ---------- */
